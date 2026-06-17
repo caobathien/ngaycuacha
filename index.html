@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="A heartfelt Father's Day greeting — celebrating the greatest dads in the world."/>
+  <title>Happy Father's Day ❤️ | A Special Gift For Dad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen" class="loading-screen">
+    <canvas id="loading-canvas" class="loading-canvas"></canvas>
+    <div class="loading-content">
+      <div class="loading-icon">❤️</div>
+      <h2 class="loading-title">A Special Message</h2>
+      <p class="loading-subtitle">Preparing something beautiful for Dad…</p>
+      <div class="loading-bar-wrap"><div class="loading-bar" id="loading-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="main-content hidden">
+
+    <!-- Animated Background Canvas -->
+    <canvas id="bg-canvas" class="bg-canvas"></canvas>
+    <div class="bg-overlay"></div>
+
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container" class="hearts-container"></div>
+
+    <!-- Music Button -->
+    <button id="music-btn" class="music-btn" aria-label="Toggle music" title="Toggle Music">
+      <span class="music-icon" id="music-icon">🔇</span>
+    </button>
+    <audio id="bg-music" loop preload="none">
+      <source src="audio/fathers-day.mp3" type="audio/mpeg"/>
+    </audio>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="hero-badge">Father's Day · 2025</div>
+      <h1 class="hero-title">
+        <span class="hero-line-1">Happy</span>
+        <span class="hero-line-2">Father's Day</span>
+      </h1>
+      <p class="hero-subtitle" id="typewriter-text"></p>
+      <div class="hero-divider">
+        <span class="divider-star">✦</span>
+        <span class="divider-line"></span>
+        <span class="divider-heart">❤</span>
+        <span class="divider-line"></span>
+        <span class="divider-star">✦</span>
+      </div>
+    </section>
+
+    <!-- FATHER IMAGE SECTION -->
+    <section class="father-image-section" id="father-image">
+      <div class="father-image-frame">
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner bl"></div>
+        <div class="frame-corner br"></div>
+        <img src="images/father.jpg" alt="Dad" class="father-img"
+          onerror="this.style.display='none';document.getElementById('father-ph').style.display='flex'"/>
+        <div class="father-placeholder" id="father-ph">
+          <div class="ph-icon">👨‍👧‍👦</div>
+          <p>Place Dad's photo here</p>
+          <span>images/father.jpg</span>
+        </div>
+        <div class="image-shine"></div>
+      </div>
+      <p class="father-caption">The man who gave us the world 🌍</p>
+    </section>
+
+    <!-- ENVELOPE SECTION -->
+    <section class="envelope-section" id="envelope-section">
+      <p class="envelope-hint" id="envelope-hint">✨ A heartfelt letter awaits inside</p>
+      <div class="envelope-wrapper" id="envelope-wrapper">
+
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap" id="envelope-flap"><div class="flap-inner"></div></div>
+          <div class="envelope-body">
+            <div class="envelope-seal" id="envelope-seal"><span class="seal-heart">❤</span></div>
+          </div>
+          <div class="envelope-left"></div>
+          <div class="envelope-right"></div>
+          <div class="envelope-bottom"></div>
+        </div>
+
+        <div class="click-prompt" id="click-prompt">
+          <span class="click-icon">💌</span>
+          <span class="click-text">Click to Open</span>
+          <span class="click-pulse"></span>
+        </div>
+
+        <div class="letter" id="letter">
+          <div class="letter-paper">
+            <div class="letter-header">
+              <span>🌹</span>
+              <span class="letter-date">Father's Day · 2025</span>
+              <span>🌹</span>
+            </div>
+            <div class="letter-body" id="letter-body">
+              <p class="letter-greeting line-reveal">Dear Dad,</p>
+              <p class="letter-para line-reveal">Thank you for your <em>endless love</em>, your unwavering guidance, your quiet sacrifices, and the strength you give me every single day.</p>
+              <p class="letter-para line-reveal">You taught me how to be brave, how to be kind, and how to dream bigger than I ever thought possible.</p>
+              <p class="letter-para line-reveal">Every memory we share is a treasure I carry in my heart — your laughter, your wisdom, your warm embrace that made everything feel okay.</p>
+              <p class="letter-para line-reveal">You are my <em>hero</em>, my greatest teacher, and my most cherished inspiration.</p>
+              <p class="letter-closing line-reveal">With all the love in my heart,</p>
+              <p class="letter-signature line-reveal">Your child, forever ❤️</p>
+              <p class="letter-wish line-reveal">🌟 Happy Father's Day 🌟</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- THANK YOU BUTTON -->
+    <section class="thankyou-section" id="thankyou-section">
+      <button id="thankyou-btn" class="thankyou-btn" aria-label="Send love to Dad">
+        <span class="btn-text">Thank You Dad ❤️</span>
+        <span class="btn-shimmer"></span>
+      </button>
+      <div class="floating-message" id="floating-message">Love You Forever Dad 💛</div>
+    </section>
+
+    <!-- MEMORY GALLERY -->
+    <section class="gallery-section" id="gallery">
+      <div class="section-header">
+        <h2 class="section-title">Beautiful Memories With Dad</h2>
+        <p class="section-sub">Every photo a story, every moment a gift</p>
+        <div class="section-divider"><span>✦</span><span class="sdline"></span><span>✦</span></div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/photo1.jpg" alt="Memory 1" class="gallery-img" onerror="this.parentNode.classList.add('ph-gallery')"/>
+          <div class="gallery-overlay"><span>📸</span><p>Precious Moment</p></div>
+          <div class="gph-inner"><span>📷</span><p>photo1.jpg</p></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/photo2.jpg" alt="Memory 2" class="gallery-img" onerror="this.parentNode.classList.add('ph-gallery')"/>
+          <div class="gallery-overlay"><span>🌟</span><p>Golden Memory</p></div>
+          <div class="gph-inner"><span>📷</span><p>photo2.jpg</p></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/photo3.jpg" alt="Memory 3" class="gallery-img" onerror="this.parentNode.classList.add('ph-gallery')"/>
+          <div class="gallery-overlay"><span>💛</span><p>Full of Love</p></div>
+          <div class="gph-inner"><span>📷</span><p>photo3.jpg</p></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/photo4.jpg" alt="Memory 4" class="gallery-img" onerror="this.parentNode.classList.add('ph-gallery')"/>
+          <div class="gallery-overlay"><span>❤️</span><p>Always Together</p></div>
+          <div class="gph-inner"><span>📷</span><p>photo4.jpg</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTES SECTION -->
+    <section class="quotes-section" id="quotes">
+      <div class="quotes-container">
+        <div class="quote-mark">"</div>
+        <p id="quote-text" class="quote-text">A father is someone you look up to no matter how tall you grow.</p>
+        <div class="quote-mark close-q">"</div>
+        <div class="quote-dots" id="quote-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-hearts"><span>❤</span><span>💛</span><span>❤</span></div>
+      <p class="footer-text">Made with love · Father's Day 2025</p>
+      <p class="footer-sub">A gift from the heart, to the greatest Dad in the world</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
